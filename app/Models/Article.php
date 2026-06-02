@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Article extends Model
 {
-   protected $fillable = ['user_id', 'category_id', 'title', 'slug', 'content', 'image'];
+    protected $fillable = ['user_id', 'category_id', 'title', 'slug', 'content', 'image'];
 
     // Relasi Many-to-One ke model Category
     public function category()
@@ -21,4 +21,11 @@ class Article extends Model
         return $this->belongsTo(User::class);
     }
 
+    // Tambahkan di dalam class Article di app/Models/Article.php
+
+    // Relasi Many-to-Many ke model Tag
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
 }
